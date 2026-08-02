@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>mayaICT Chatbot — Widget Demo</title>
+    <link rel="stylesheet" href="widget.css" />
+  </head>
+  <body>
+    <h1>mayaICT Chatbot Widget — Test Sayfası</h1>
+    <p>
+      Bu sayfa, widget'ı gerçek siteye gömmeden önce yerelde test etmek
+      içindir. Sağ altta beliren balona tıklayıp soru sorabilirsiniz.
+      Backend'in <code>http://localhost:8000</code> adresinde çalışıyor
+      olması gerekir (bkz. README.md).
+    </p>
+
+    <script>
+      window.MAYA_CHATBOT_CONFIG = { apiBaseUrl: "http://localhost:8000" };
+    </script>
+    <script src="widget.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+# LLM (generation)
+anthropic>=0.40.0
+
+# Scraping (ingestion)
+requests>=2.31
+beautifulsoup4>=4.12
+
+# Embedding (retrieval) — yerel, çok dilli
+sentence-transformers>=3.0
+numpy>=1.26
+
+# Backend / API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+pydantic-settings>=2.4
+python-dotenv>=1.0
+
+# Tests
+pytest>=8.0
