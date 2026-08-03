@@ -32,3 +32,20 @@ def test_html_to_text_strips_script_and_style():
     assert "color:red" not in text
     assert "Başlık" in text
     assert "Merhaba dünya" in text
+
+
+def test_html_to_text_strips_header_nav_footer_boilerplate():
+    html = """
+    <html><body>
+      <header>Site Logo</header>
+      <nav><a href="/">Anasayfa</a><a href="/iletisim/">İletişim</a></nav>
+      <main><h1>Hakkımızda</h1><p>mayaICT 1998 yılında kurulmuştur.</p></main>
+      <footer>Copyright mayaICT 2026</footer>
+    </body></html>
+    """
+    text = html_to_text(html)
+    assert "Site Logo" not in text
+    assert "Anasayfa" not in text
+    assert "Copyright" not in text
+    assert "Hakkımızda" in text
+    assert "mayaICT 1998 yılında kurulmuştur." in text

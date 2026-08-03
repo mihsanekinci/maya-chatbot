@@ -45,9 +45,18 @@ def detect_placeholder(text: str) -> list[str]:
 
 
 def html_to_text(html: str) -> str:
-    """Script/style etiketlerini atar, kalan metni normalize eder."""
+    """Script/style ve site-geneli header/nav/footer bloklarını atar, kalan
+    metni normalize eder.
+
+    header/nav/footer ayıklanıyor çünkü mayaICT sitesindeki her sayfa,
+    aynı navigasyon menüsünü ve alt bilgiyi (WordPress/Elementor temasının
+    ürettiği site-geneli şablon) birebir taşıyor — bunlar sayfaya özgü
+    içerik değil. Ayıklanmazsa, özellikle kısa sayfalarda RAG chunk'ları
+    gerçek içerik yerine tekrarlanan menü/altbilgi metniyle dolar (bkz.
+    docs/karar-notlari.md).
+    """
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style", "noscript"]):
+    for tag in soup(["script", "style", "noscript", "header", "nav", "footer"]):
         tag.decompose()
 
     text = soup.get_text(separator="\n")

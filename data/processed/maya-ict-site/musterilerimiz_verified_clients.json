@@ -1,0 +1,25 @@
+{
+  "verified_by": "proje sahibi (canlı site ile gözle karşılaştırarak)",
+  "verified_at": "2026-08-03",
+  "source_page": "https://mayaict.com.tr/musterilerimiz/",
+  "method": "Sayfadaki musteri logolarinin dosya adlarindan cikarilan aday isimler, canli site uzerinde gozle tek tek dogrulandi.",
+  "clients": [
+    "Türkiye İş Bankası", "Tüpraş", "Isuzu", "Anadolu Sağlık Merkezi", "Çelik Motor",
+    "Filli Boya", "Pronet", "Total", "Dream", "Mavi", "Boyner", "Concentrix",
+    "Çimsa", "Akcansa", "Beymen", "Chanel", "Huqqa", "VHV Reasürans",
+    "Alarko Tarım", "Dydo Drinco", "Estée Lauder", "Nero", "DRD Filo Kiralama",
+    "Kumtel", "Yıldız Holding", "Johnson", "Hillside", "Koleksiyon", "Watsons",
+    "Ticimax", "OMV", "Sick", "Kemal Tanca", "Tema", "Fuga", "Kluh",
+    "Tez Medikal", "Teknik Kimya", "Deriden", "Singer", "Gün Partners", "Emas",
+    "Klépierre", "Fixa", "Cinnagenilac", "Flogaz", "Ges Teknik", "Gökyol",
+    "Vista", "Daf", "Kennametal", "Fresenius", "Perfektüp Ambalaj", "Dostel Makina"
+  ],
+  "excluded": [
+    {
+      "candidate_source_filename": "28-dworkin-1-150x150.jpg",
+      "candidate_guess": "Dworkin",
+      "reason": "Kullanıcı tarafından canlı sitede doğrulanamadı."
+    }
+  ],
+  "notes": "43-concentrix ve 44-concentrix, ayni logo dosyasi gibi gorunse de musteri galerisinin DOM yapisinda (figure.gallery-item icindeki figcaption) FARKLI sure/ulke degerleriyle kayitli: 43-concentrix -> 3 yil (ABD bayragi), 44-concentrix -> 3 yil (Fransa bayragi). Yani ayni marka icin iki ayri is ortakligi kaydi olabilir, kopya bir yukleme degil. Bu yuzden bu listede ('clients') Concentrix tek isim olarak bir kez geciyor (duz metin/prose amacli), ama data/processed/maya-ict-site/musterilerimiz.json icindeki 'musteri_yil_eslesmesi' yapisinda IKI ayri kayit olarak yer aliyor (bkz. o dosya). 27-dostel-150x150.jpg dosyasi 2026-08-03'te kullanici tarafindan canli sitede dogrulandi: gercek isim 'Dostel Makina'. Toplam benzersiz isim: 54, toplam yapilandirilmis kayit (Concentrix'in 2 ayri kaydi dahil): 55."
+}
