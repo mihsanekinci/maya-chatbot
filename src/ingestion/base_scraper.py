@@ -8,11 +8,14 @@ modül oluşturmak yeterlidir.
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sys
 import urllib.robotparser
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import urlparse
 
 DEFAULT_USER_AGENT = "mayaICT-chatbot-research/1.0"
@@ -122,6 +125,74 @@ class BaseScraper(ABC):
         raise NotImplementedError
 
 
+def _slugify_path(url: str) -> str:
+    path = urlparse(url).path.strip("/")
+    if not path:
+        return "index"
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", path).strip("-").lower()
+    return slug or "index"
+
+
+def save_raw_pages(pages: list[RawPage], output_dir: Path) -> Path:
+    """Her sayfayı ayrı, okunabilir isimli bir .html dosyasına kaydeder ve
+    kaynak-etiketli bir ``manifest.json`` üretir (source, url, fetched_at,
+    dosya adı). Faz 2'de yeni bir vendor eklenince aynı fonksiyon, o
+    vendor'ın kendi ``data/raw/<vendor>/`` klasörü için de kullanılabilir.
+    """
+    output_dir.mkdir(parents=True, exist_ok=True)
+    manifest = []
+    used_filenames: set[str] = set()
+
+    for page in pages:
+        slug = _slugify_path(page.url)
+        filename = f"{slug}.html"
+        suffix = 2
+        while filename in used_filenames:
+            filename = f"{slug}-{suffix}.html"
+            suffix += 1
+        used_filenames.add(filename)
+
+        (output_dir / filename).write_text(page.html, encoding="utf-8")
+        manifest.append(
+            {
+                "source": page.source,
+                "url": page.url,
+                "fetched_at": page.fetched_at,
+                "file": filename,
+            }
+        )
+
+    manifest_path = output_dir / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return manifest_path
+
+
+def _report_placeholders(source_name: str, pages: list[RawPage]) -> None:
+    """Her sayfa için placeholder/dummy içerik taraması yapar ve sonucu basar.
+
+    processing.cleaner burada içe aktarılıyor (ingestion -> processing tek
+    yönlü bağımlılık, döngüsel değil) çünkü ham veri kaydedildikten hemen
+    sonra, chunker/embedder'a geçmeden önce hızlı bir sağlık kontrolü
+    istendi (bkz. docs/karar-notlari.md).
+    """
+    from src.processing.cleaner import detect_placeholder, html_to_text
+
+    flagged: list[tuple[str, list[str]]] = []
+    for page in pages:
+        matches = detect_placeholder(html_to_text(page.html))
+        if matches:
+            flagged.append((page.url, matches))
+
+    print(
+        f"[{source_name}] Placeholder taraması: {len(pages)} sayfadan "
+        f"{len(flagged)} tanesi işaretlendi."
+    )
+    for url, matches in flagged:
+        print(f"  - {url} -> eşleşen kalıplar: {matches}")
+
+
 def run_cli(scraper: BaseScraper) -> None:
     """Her scraper'ın ``__main__`` bloğundan çağıracağı ortak giriş noktası.
 
@@ -162,3 +233,9 @@ def run_cli(scraper: BaseScraper) -> None:
 
     pages = scraper.run(confirm_live_scrape=True)
     print(f"[{scraper.source_name}] {len(pages)} sayfa çekildi.")
+
+    output_dir = Path("data") / "raw" / scraper.source_name
+    manifest_path = save_raw_pages(pages, output_dir)
+    print(f"[{scraper.source_name}] Kaydedildi: {output_dir} (manifest: {manifest_path})")
+
+    _report_placeholders(scraper.source_name, pages)
