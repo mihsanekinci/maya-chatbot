@@ -35,6 +35,10 @@ PLACEHOLDER_PATTERNS = [
     re.compile(r"coming soon"),
     re.compile(r"under construction"),
     re.compile(r"placeholder text"),
+    # WordPress'in gizlilik politikası özelliği etkinleştirildiğinde otomatik
+    # ürettiği, İngilizce, hiç düzenlenmemiş varsayılan şablon metni (bkz.
+    # docs/site-icerik-eksiklikleri.md — gizlilik-politikasi-kvkk.html'de bulundu).
+    re.compile(r"suggested text:"),
 ]
 
 

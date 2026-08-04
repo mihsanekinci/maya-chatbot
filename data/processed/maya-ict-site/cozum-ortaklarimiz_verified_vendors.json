@@ -1,0 +1,14 @@
+{
+  "verified_by": "proje sahibi (canlı site ile gözle karşılaştırarak)",
+  "verified_at": "2026-08-03",
+  "source_page": "https://mayaict.com.tr/cozum-ortaklarimiz/",
+  "method": "Sayfadaki 30 vendor logosunun dosya adlarından çıkarılan aday isimler, canlı site üzerinde gözle tek tek doğrulandı. Kategori gruplaması da sitenin kendi görsel düzeninden (4 başlık altında) elle çıkarıldı.",
+  "categories": {
+    "Donanım Grupları": ["Cisco", "Dell", "Hewlett Packard Enterprise", "NEC", "Huawei", "IBM", "Lenovo", "Ruckus"],
+    "Güvenlik Üreticileri": ["Check Point", "Palo Alto Networks", "Fortinet", "Trend Micro", "SentinelOne", "WatchGuard Technologies", "Trellix", "DataSunrise", "Forcepoint", "Splunk", "GTB Technologies", "F5", "Morphisec"],
+    "Diğer Yazılımlar": ["Microsoft", "Citrix", "Veeam", "Broadcom", "Acronis"],
+    "Servis/Cloud Sağlayıcılar": ["Amazon Web Services", "Microsoft Azure", "Turkcell Superonline", "Vodafone"]
+  },
+  "excluded": [],
+  "notes": "Aruba, HPE'den ayrı bir logo olarak sitede yok — sadece 'Hewlett Packard Enterprise' logosu var. Proje tanımında geçen 'HPE/Aruba' ifadesi bu sitede tek bir logo/kayıt olarak temsil ediliyor. Toplam 30 vendor, 4 kategoride, hiçbiri hariç tutulmadı (musterilerimiz'deki dworkin-1 gibi bir belirsizlik yok)."
+}

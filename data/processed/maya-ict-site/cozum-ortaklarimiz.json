@@ -4,8 +4,49 @@
   "url": "https://mayaict.com.tr/cozum-ortaklarimiz/",
   "title": "Çözüm Ortaklarımız",
   "category": "Çözüm Ortaklarımız (Vendorlar)",
-  "text": "Çözüm Ortaklarımız - mayaICT\nİçeriğe atla\nÇözüm Ortaklarımız\nHer biri sektörde başarısını kanıtlamış, değerli ve güvenilir üreticiler ile yıllardır süregelen stratejik ortaklarımız sayesinde müşterilerimize en üst düzeyde hizmet veriyoruz.\nmayaICT\nDonanım Grupları\nmayaICT\nGüvenlik Üreticileri\nmayaICT\nDiğer Yazılımlar\nmayaICT\nServis / Cloud Sağlayıcılar",
+  "text": "Çözüm Ortaklarımız - mayaICT\nİçeriğe atla\nÇözüm Ortaklarımız\nHer biri sektörde başarısını kanıtlamış, değerli ve güvenilir üreticiler ile yıllardır süregelen stratejik ortaklarımız sayesinde müşterilerimize en üst düzeyde hizmet veriyoruz.\nmayaICT\nDonanım Grupları\nmayaICT\nGüvenlik Üreticileri\nmayaICT\nDiğer Yazılımlar\nmayaICT\nServis / Cloud Sağlayıcılar\n\nDoğrulanmış çözüm ortakları (vendor'lar), kategorilerine göre:\nDonanım Grupları: Cisco, Dell, Hewlett Packard Enterprise, NEC, Huawei, IBM, Lenovo, Ruckus\nGüvenlik Üreticileri: Check Point, Palo Alto Networks, Fortinet, Trend Micro, SentinelOne, WatchGuard Technologies, Trellix, DataSunrise, Forcepoint, Splunk, GTB Technologies, F5, Morphisec\nDiğer Yazılımlar: Microsoft, Citrix, Veeam, Broadcom, Acronis\nServis/Cloud Sağlayıcılar: Amazon Web Services, Microsoft Azure, Turkcell Superonline, Vodafone",
   "fetched_at": "2026-08-03T14:11:48.142814+00:00",
   "is_placeholder": false,
-  "extra_data": null
+  "extra_data": {
+    "vendor_kategorileri": {
+      "Donanım Grupları": [
+        "Cisco",
+        "Dell",
+        "Hewlett Packard Enterprise",
+        "NEC",
+        "Huawei",
+        "IBM",
+        "Lenovo",
+        "Ruckus"
+      ],
+      "Güvenlik Üreticileri": [
+        "Check Point",
+        "Palo Alto Networks",
+        "Fortinet",
+        "Trend Micro",
+        "SentinelOne",
+        "WatchGuard Technologies",
+        "Trellix",
+        "DataSunrise",
+        "Forcepoint",
+        "Splunk",
+        "GTB Technologies",
+        "F5",
+        "Morphisec"
+      ],
+      "Diğer Yazılımlar": [
+        "Microsoft",
+        "Citrix",
+        "Veeam",
+        "Broadcom",
+        "Acronis"
+      ],
+      "Servis/Cloud Sağlayıcılar": [
+        "Amazon Web Services",
+        "Microsoft Azure",
+        "Turkcell Superonline",
+        "Vodafone"
+      ]
+    }
+  }
 }

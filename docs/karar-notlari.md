@@ -33,6 +33,12 @@
 - `src/processing/cleaner.py::detect_placeholder`, yaygın placeholder kalıplarını (lorem ipsum, "içerik yakında", "yapım aşamasında", "coming soon" vb.) tespit eder. RAG'e gerçek olmayan içerik beslenmemesi için, bu fonksiyonun `True` döndürdüğü sayfalar processing adımında işaretlenmeli veya veri setinden çıkarılmalıdır.
 - Türkçe büyük harf dönüşümü (İ/I) Python'un varsayılan `str.lower()`'ında hatalı sonuç verdiği için (`"YAKINDA".lower()` → `"yakinda"`, ı yerine i), `cleaner.py` içinde özel bir `_tr_casefold` fonksiyonu kullanılıyor.
 
+## Embedding — E5 asimetrik prefix kuralı (unutulmaması için not)
+
+- `intfloat/multilingual-e5-base` (ve genel olarak E5 ailesi) **asimetrik** bir konvansiyon kullanır: indexlenen içerik (`passage: <metin>`) ile arama sorgusu (`query: <metin>`) **farklı** öneklerle embed edilmelidir. İkisi de aynı önekle (veya öneksiz) embed edilirse retrieval kalitesi ciddi düşer.
+- `src/retrieval/embedder.py` bunu zaten doğru uyguluyor: `embed_passages()` → `"passage: "`, `embed_query()` → `"query: "`. **Bu ayrımı bozan hiçbir değişiklik yapılmamalı** — ileride embedder.py'a dokunulursa bu iki metodun farklı önek kullanmaya devam ettiği kontrol edilmeli.
+- Vector store'a yazılan chunk'ların embedding'i, `chunk.category + ". " + chunk.text` (kategori öneki ile zenginleştirilmiş) üzerinden hesaplanıyor — ama bu yalnızca embedding GİRDİSİ için; `chunks.json`'daki `text` alanı ham/öneksiz kalıyor, çünkü aynı alan generation aşamasında Claude'a bağlam olarak da gösteriliyor.
+
 ## Git iş akışı
 
 - Git komutları (add/commit/push dahil) **yalnızca kullanıcı onayıyla** çalıştırılır. Claude Code hiçbir git komutunu kendiliğinden çalıştırmaz, her seferinde önce sorar.

@@ -39,6 +39,18 @@ def test_build_processed_chunk_appends_verified_text():
     assert "Doğrulanmış müşteriler: Akcansa, Beymen." in chunk.text
 
 
+def test_build_processed_chunk_passes_through_extra_data():
+    chunk = build_processed_chunk(
+        chunk_id="maya-ict-site:cozum-ortaklarimiz",
+        source="maya-ict-site",
+        url="https://mayaict.com.tr/cozum-ortaklarimiz/",
+        html=HTML,
+        fetched_at="2026-08-03T14:11:59+00:00",
+        extra_data={"vendor_kategorileri": {"Donanım Grupları": ["Cisco"]}},
+    )
+    assert chunk.extra_data == {"vendor_kategorileri": {"Donanım Grupları": ["Cisco"]}}
+
+
 def test_build_processed_chunk_flags_placeholder_content():
     chunk = build_processed_chunk(
         chunk_id="maya-ict-site:test",

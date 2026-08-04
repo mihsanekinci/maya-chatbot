@@ -25,6 +25,7 @@ def build_processed_chunk(
     fetched_at: str,
     title: str | None = None,
     extra_verified_text: str | None = None,
+    extra_data: dict | None = None,
 ) -> SourceTaggedChunk:
     text = html_to_text(html)
     if extra_verified_text:
@@ -41,6 +42,7 @@ def build_processed_chunk(
         text=text,
         fetched_at=fetched_at,
         is_placeholder=bool(placeholder_matches),
+        extra_data=extra_data,
     )
 
 

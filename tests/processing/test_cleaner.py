@@ -18,6 +18,13 @@ def test_detect_placeholder_real_content_not_flagged():
     assert detect_placeholder(text) == []
 
 
+def test_detect_placeholder_wordpress_default_privacy_template():
+    # gizlilik-politikasi-kvkk.html'de bulunan, hiç düzenlenmemiş WordPress
+    # varsayılan gizlilik politikası şablonu (bkz. docs/site-icerik-eksiklikleri.md)
+    text = "Who we are\nSuggested text:\nOur website address is: https://mayaict.com.tr."
+    assert detect_placeholder(text)
+
+
 def test_html_to_text_strips_script_and_style():
     html = """
     <html><body>
