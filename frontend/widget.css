@@ -76,6 +76,82 @@
   color: #1a1a1a;
 }
 
+.maya-chat-message.maya-chat-bot ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.maya-chat-message.maya-chat-bot li {
+  margin: 2px 0;
+}
+
+.maya-chat-message.maya-chat-error {
+  background: #fdecea;
+  color: #86211a;
+}
+
+.maya-chat-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.maya-chat-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9aa0a6;
+  animation: maya-chat-typing-bounce 1.2s infinite ease-in-out;
+}
+
+.maya-chat-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.maya-chat-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes maya-chat-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.maya-chat-sources {
+  align-self: flex-start;
+  max-width: 85%;
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.maya-chat-sources-label {
+  font-weight: 600;
+}
+
+.maya-chat-sources a {
+  color: #0b5fff;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maya-chat-sources a:hover {
+  text-decoration: underline;
+}
+
 .maya-chat-input-row {
   display: flex;
   border-top: 1px solid #e5e5e5;
@@ -103,4 +179,18 @@
 .maya-chat-input-row button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .maya-chat-panel {
+    width: calc(100vw - 24px);
+    height: calc(100vh - 100px);
+    right: 12px;
+    bottom: 84px;
+  }
+
+  .maya-chat-bubble {
+    right: 16px;
+    bottom: 16px;
+  }
 }

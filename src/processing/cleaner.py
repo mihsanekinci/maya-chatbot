@@ -20,7 +20,7 @@ _TR_CASEFOLD_MAP = str.maketrans(
 )
 
 
-def _tr_casefold(text: str) -> str:
+def tr_casefold(text: str) -> str:
     return text.translate(_TR_CASEFOLD_MAP).lower()
 
 
@@ -44,7 +44,7 @@ PLACEHOLDER_PATTERNS = [
 
 def detect_placeholder(text: str) -> list[str]:
     """Metinde eşleşen placeholder kalıplarını döndürür (boşsa placeholder değildir)."""
-    normalized = _tr_casefold(text)
+    normalized = tr_casefold(text)
     return [p.pattern for p in PLACEHOLDER_PATTERNS if p.search(normalized)]
 
 
