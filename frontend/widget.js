@@ -5,12 +5,37 @@
  *   <link rel="stylesheet" href=".../widget.css">
  *   <script>window.MAYA_CHATBOT_CONFIG = { apiBaseUrl: "https://api.mayaict.com.tr" };</script>
  *   <script src=".../widget.js"></script>
+ *
+ * Logo/favicon dosyaları, bu script'in kendi konumuna göre (assets/logo.avif,
+ * assets/favicon.avif) otomatik bulunur — document.currentScript.src ile.
+ * Farklı bir konumdaysa window.MAYA_CHATBOT_CONFIG.assetsBaseUrl ile
+ * override edilebilir.
+ *
+ * NOT: assets/*.avif dosyaları .png/.ico değil — orijinal dosyalar bu
+ * uzantılarla mevcuttu ama içerikleri gerçekte AVIF formatındaydı
+ * (ftypavif imzası), bu yüzden .avif olarak yeniden adlandırıldı; aksi
+ * halde statik sunucular yanlış Content-Type ile sunup tarayıcının
+ * görseli düzgün render etmesini engelliyordu.
  */
 (function () {
   "use strict";
 
+  // document.currentScript yalnızca script ilk senkron çalışırken doğru
+  // değeri verir — bu yüzden IIFE'nin en başında, herhangi bir await/async
+  // adımdan önce yakalanmalı.
+  var currentScriptSrc =
+    typeof document !== "undefined" && document.currentScript && document.currentScript.src;
+
   var config = (typeof window !== "undefined" && window.MAYA_CHATBOT_CONFIG) || {};
   var apiBaseUrl = config.apiBaseUrl || "http://localhost:8000";
+  var assetsBaseUrl =
+    config.assetsBaseUrl || (currentScriptSrc ? currentScriptSrc.replace(/[^/]*$/, "") + "assets/" : "assets/");
+
+  var EXAMPLE_QUESTIONS = [
+    "mayaICT ne zaman kuruldu?",
+    "Hangi hizmetleri sunuyorsunuz?",
+    "Ekibinizle tanışabilir miyim?",
+  ];
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -101,15 +126,20 @@
 
     var footer = el("div", "maya-chat-sources");
     footer.appendChild(el("span", "maya-chat-sources-label", "Kaynaklar:"));
+
+    var chipRow = el("div", "maya-chat-sources-chips");
     for (var i = 0; i < kaynaklar.length; i++) {
       var kaynak = kaynaklar[i];
       var link = document.createElement("a");
       link.href = kaynak.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      link.className = "maya-chat-source-chip";
       link.textContent = kaynak.baslik || kaynak.url;
-      footer.appendChild(link);
+      chipRow.appendChild(link);
     }
+    footer.appendChild(chipRow);
+
     container.appendChild(footer);
     container.scrollTop = container.scrollHeight;
   }
@@ -142,13 +172,74 @@
     return data;
   }
 
+  function buildHeaderLogo() {
+    var img = document.createElement("img");
+    img.className = "maya-chat-header-logo";
+    img.src = assetsBaseUrl + "logo.avif";
+    img.alt = "mayaICT";
+    img.onerror = function () {
+      img.style.display = "none";
+    };
+    return img;
+  }
+
+  function buildBubbleIcon(bubble) {
+    var icon = document.createElement("img");
+    icon.className = "maya-chat-bubble-icon";
+    icon.src = assetsBaseUrl + "favicon.avif";
+    icon.alt = "";
+    icon.onerror = function () {
+      icon.remove();
+      bubble.textContent = "💬";
+    };
+    return icon;
+  }
+
+  function buildWelcomeScreen(onChipClick) {
+    var welcome = el("div", "maya-chat-welcome");
+    welcome.appendChild(
+      el(
+        "p",
+        "maya-chat-welcome-text",
+        "Merhaba! mayaICT hakkında merak ettiklerinizi sorabilirsiniz."
+      )
+    );
+
+    var chipRow = el("div", "maya-chat-chip-row");
+    EXAMPLE_QUESTIONS.forEach(function (question) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "maya-chat-chip";
+      chip.textContent = question;
+      chip.addEventListener("click", function () {
+        onChipClick(question);
+      });
+      chipRow.appendChild(chip);
+    });
+    welcome.appendChild(chipRow);
+    return welcome;
+  }
+
   function buildWidget() {
-    var bubble = el("button", "maya-chat-bubble", "💬");
+    var bubble = el("button", "maya-chat-bubble");
     bubble.setAttribute("aria-label", "Sohbeti aç");
+    bubble.appendChild(buildBubbleIcon(bubble));
 
     var panel = el("div", "maya-chat-panel maya-chat-hidden");
-    var header = el("div", "maya-chat-header", "mayaICT Asistan");
+    panel.setAttribute("aria-hidden", "true");
+
+    var header = el("div", "maya-chat-header");
+    header.appendChild(buildHeaderLogo());
+    // Logo zaten "mayaICT" yazıyor (bkz. logo_on_white.png doğrulaması),
+    // tekrar etmemek için yanına sadece "Asistan" ekleniyor.
+    header.appendChild(el("span", null, "Asistan"));
+
     var messages = el("div", "maya-chat-messages");
+    var welcome = buildWelcomeScreen(function (question) {
+      handleSend(question);
+    });
+    messages.appendChild(welcome);
+
     var inputRow = el("div", "maya-chat-input-row");
     var input = el("input");
     input.type = "text";
@@ -165,15 +256,19 @@
     document.body.appendChild(panel);
 
     bubble.addEventListener("click", function () {
-      panel.classList.toggle("maya-chat-hidden");
-      if (!panel.classList.contains("maya-chat-hidden")) {
+      var isHidden = panel.classList.toggle("maya-chat-hidden");
+      panel.setAttribute("aria-hidden", isHidden ? "true" : "false");
+      if (!isHidden) {
         input.focus();
       }
     });
 
-    async function handleSend() {
-      var soru = input.value.trim();
+    async function handleSend(providedQuestion) {
+      var soru = (providedQuestion !== undefined ? providedQuestion : input.value).trim();
       if (!soru) return;
+
+      var welcomeEl = messages.querySelector(".maya-chat-welcome");
+      if (welcomeEl) welcomeEl.remove();
 
       appendMessage(messages, "user", soru);
       input.value = "";
@@ -198,7 +293,9 @@
       }
     }
 
-    sendButton.addEventListener("click", handleSend);
+    sendButton.addEventListener("click", function () {
+      handleSend();
+    });
     input.addEventListener("keydown", function (event) {
       if (event.key === "Enter") handleSend();
     });

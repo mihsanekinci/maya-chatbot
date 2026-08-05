@@ -1,5 +1,16 @@
 /* mayaICT chatbot widget — bağımsız stil, gömüldüğü sitenin CSS'iyle
-   çakışmaması için tüm class'lar "maya-chat-" öneki taşır. */
+   çakışmaması için tüm class'lar "maya-chat-" öneki taşır.
+
+   Marka renkleri ve font-family, mayaict.com.tr'den doğrulandı
+   (font-family: computed style üzerinden "Ubuntu, sans-serif" olarak
+   teyit edildi; #5D82AA / #403B30 marka renkleri proje sahibi
+   tarafından verildi — sitenin :root CSS değişkenleri bir eklentiye
+   ait görünüyordu, marka rengiyle eşleşmiyordu). */
+
+.maya-chat-bubble,
+.maya-chat-panel {
+  font-family: Ubuntu, sans-serif;
+}
 
 .maya-chat-bubble {
   position: fixed;
@@ -8,13 +19,23 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #0b5fff;
+  background: #5d82aa;
   color: #fff;
   border: none;
   cursor: pointer;
   font-size: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   z-index: 999998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.maya-chat-bubble-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .maya-chat-panel {
@@ -31,19 +52,38 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font-family: system-ui, -apple-system, sans-serif;
   z-index: 999999;
+  transform-origin: bottom right;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 
 .maya-chat-panel.maya-chat-hidden {
-  display: none;
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
 }
 
 .maya-chat-header {
-  background: #0b5fff;
-  color: #fff;
-  padding: 12px 16px;
+  /* Beyaz/açık zemin bilerek seçildi: logo.avif'in "maya" kısmı zaten
+     #403B30 (koyu marka rengi) — koyu bir header arkaplanı bu kısmı
+     görünmez kılıyordu (logo_on_dark.png ile doğrulandı). Logonun her
+     iki rengi de (koyu "maya", mavi "ICT") açık zeminde net görünüyor. */
+  background: #fff;
+  color: #403b30;
+  padding: 10px 16px;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.maya-chat-header-logo {
+  height: 26px;
+  width: auto;
+  object-fit: contain;
 }
 
 .maya-chat-messages {
@@ -53,6 +93,42 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.maya-chat-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 4px;
+}
+
+.maya-chat-welcome-text {
+  font-size: 13px;
+  color: #403b30;
+  margin: 0;
+}
+
+.maya-chat-chip-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.maya-chat-chip {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #5d82aa;
+  color: #5d82aa;
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.maya-chat-chip:hover {
+  background: #5d82aa;
+  color: #fff;
 }
 
 .maya-chat-message {
@@ -66,14 +142,14 @@
 
 .maya-chat-message.maya-chat-user {
   align-self: flex-end;
-  background: #0b5fff;
+  background: #5d82aa;
   color: #fff;
 }
 
 .maya-chat-message.maya-chat-bot {
   align-self: flex-start;
   background: #f1f3f5;
-  color: #1a1a1a;
+  color: #403b30;
 }
 
 .maya-chat-message.maya-chat-bot ul {
@@ -128,28 +204,40 @@
 
 .maya-chat-sources {
   align-self: flex-start;
-  max-width: 85%;
+  max-width: 100%;
   font-size: 12px;
   color: #6b7280;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .maya-chat-sources-label {
   font-weight: 600;
 }
 
-.maya-chat-sources a {
-  color: #0b5fff;
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.maya-chat-sources-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.maya-chat-sources a:hover {
-  text-decoration: underline;
+.maya-chat-source-chip {
+  border: 1px solid #5d82aa;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: #5d82aa;
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.maya-chat-source-chip:hover {
+  background: #5d82aa;
+  color: #fff;
 }
 
 .maya-chat-input-row {
@@ -165,15 +253,17 @@
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 14px;
+  font-family: inherit;
 }
 
 .maya-chat-input-row button {
-  background: #0b5fff;
+  background: #5d82aa;
   color: #fff;
   border: none;
   border-radius: 8px;
   padding: 8px 14px;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .maya-chat-input-row button:disabled {

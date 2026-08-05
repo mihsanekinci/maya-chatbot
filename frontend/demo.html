@@ -4,15 +4,134 @@
     <meta charset="utf-8" />
     <title>mayaICT Chatbot — Widget Demo</title>
     <link rel="stylesheet" href="widget.css" />
+    <style>
+      /* Bu stiller yalnızca bu mockup sayfası için — widget.css'e
+         karışmıyor, widget herhangi bir sitede kendi stiliyle çalışır.
+         Yapı (logo solda + nav sağda, sola hizalı hero metni),
+         mayaict.com.tr'nin gerçek ana sayfası Playwright ile ziyaret
+         edilip gözlemlenerek referans alındı — pixel-perfect kopya
+         değil, sadeleştirilmiş bir çerçeve. */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Ubuntu, sans-serif;
+        color: #403b30;
+      }
+
+      .maya-mock-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e5;
+      }
+
+      .maya-mock-header img {
+        height: 32px;
+      }
+
+      .maya-mock-nav {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .maya-mock-nav a {
+        color: #403b30;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .maya-mock-nav a:hover {
+        color: #5d82aa;
+      }
+
+      /* Gerçek sitede hero, koyu lacivert bir teknoloji görseli üzerinde
+         beyaz metin olarak sola hizalı duruyor. Burada aynı hizalamayı
+         (sola yaslı başlık+metin) koruyup, arka planı marka renginin çok
+         açık bir tonuna sadeleştiriyoruz. */
+      .maya-mock-hero {
+        background: #eef3f8;
+        padding: 72px 32px;
+      }
+
+      .maya-mock-hero-inner {
+        max-width: 600px;
+      }
+
+      .maya-mock-hero h1 {
+        font-size: 38px;
+        line-height: 1.2;
+        color: #403b30;
+        margin: 0 0 16px;
+      }
+
+      .maya-mock-hero p {
+        font-size: 16px;
+        line-height: 1.5;
+        color: #403b30;
+        margin: 0;
+      }
+
+      .maya-mock-body-note {
+        padding: 28px 32px;
+        font-size: 14px;
+        color: #6b7280;
+        max-width: 600px;
+      }
+
+      .maya-mock-footer {
+        border-top: 3px solid #5d82aa;
+        padding: 16px 32px;
+        font-size: 13px;
+        color: #6b7280;
+        background: #fff;
+      }
+    </style>
   </head>
   <body>
-    <h1>mayaICT Chatbot Widget — Test Sayfası</h1>
-    <p>
+    <header class="maya-mock-header">
+      <img src="assets/logo.avif" alt="mayaICT" />
+      <nav>
+        <ul class="maya-mock-nav">
+          <li><a href="#">Hakkımızda</a></li>
+          <li><a href="#">Faaliyet Alanlarımız</a></li>
+          <li><a href="#">Ekibimiz</a></li>
+          <li><a href="#">Müşterilerimiz</a></li>
+          <li><a href="#">İletişim</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="maya-mock-hero">
+      <div class="maya-mock-hero-inner">
+        <h1>Teknolojide Güven, Hizmette Süreklilik</h1>
+        <p>
+          mayaICT, 1998 yılında kurulmuştur. Kuruluşundan bu yana bilgi
+          teknolojileri alanındaki gelişmeleri ve yenilikleri yakından
+          takip ederek müşterilerine en güncel çözümleri sunmayı ilke
+          edinmiştir.
+        </p>
+      </div>
+    </section>
+
+    <p class="maya-mock-body-note">
       Bu sayfa, widget'ı gerçek siteye gömmeden önce yerelde test etmek
-      içindir. Sağ altta beliren balona tıklayıp soru sorabilirsiniz.
-      Backend'in <code>http://localhost:8000</code> adresinde çalışıyor
-      olması gerekir (bkz. README.md).
+      içindir — mayaict.com.tr'nin sadeleştirilmiş bir mockup'ı (pixel-perfect
+      kopya değil, sadece widget'ın site içindeymiş hissi vermesi için). Sağ
+      altta beliren balona tıklayıp soru sorabilirsiniz. Backend'in
+      <code>http://localhost:8000</code> adresinde çalışıyor olması gerekir
+      (bkz. README.md).
     </p>
+
+    <footer class="maya-mock-footer">© 2026 mayaICT</footer>
 
     <script>
       window.MAYA_CHATBOT_CONFIG = { apiBaseUrl: "http://localhost:8000" };
