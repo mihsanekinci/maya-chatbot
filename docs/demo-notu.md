@@ -37,6 +37,7 @@ Chatbot'un dürüstçe "bilmiyorum" demesi beklenen (kasıtlı sınır testi):
 - **Gizlilik politikası sayfası veri setinde yok:** Sitedeki gerçek `gizlilik-politikasi-kvkk` sayfası, incelemede WordPress'in hiç düzenlenmemiş varsayılan İngilizce şablonu olduğu tespit edildiği için (bkz. `docs/site-icerik-eksiklikleri.md`) RAG veri setinden çıkarıldı. Bu soruya bot bilerek "bilmiyorum" der — bir hata değil, veri kalitesi kararı.
 - **Sitede daha önce bir güvenlik bulgusu tespit edildi** (spam sayfa enjeksiyonu) — chatbot projesinden bağımsız, ayrıca raporlandı (bkz. `docs/guvenlik-bulgusu-2026-08.md`). Demoyla ilgisi yok, ama Cihangir Bey'e ayrıca iletilmesi gerekiyor.
 - **Rate limit:** IP başına dakikada 20 istek — normal demo kullanımında sorun çıkarmaz.
+- **Liste tipi sayfalarda (Ekibimiz, Müşterilerimiz) tekil isim/kurum sorguları bazen kaçırılabilir** — chunk'ın embedding'i birden fazla kişi/müşteriyi ortalama aldığı için, tek bir ismi yeterince öne çıkaramıyor (dilution problemi). Gerçek çözüm top_k artırmak değil, bu sayfalar için kişi/müşteri bazlı daha küçük chunk'lama stratejisi (Faz 3 kapsamında değerlendirilebilir).
 
 ## Sorun giderme
 
