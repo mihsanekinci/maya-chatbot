@@ -234,6 +234,13 @@
     // tekrar etmemek için yanına sadece "Asistan" ekleniyor.
     header.appendChild(el("span", null, "Asistan"));
 
+    var closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "maya-chat-close-button";
+    closeButton.setAttribute("aria-label", "Sohbeti kapat");
+    closeButton.textContent = "✕";
+    header.appendChild(closeButton);
+
     var messages = el("div", "maya-chat-messages");
     var welcome = buildWelcomeScreen(function (question) {
       handleSend(question);
@@ -255,12 +262,27 @@
     document.body.appendChild(bubble);
     document.body.appendChild(panel);
 
-    bubble.addEventListener("click", function () {
-      var isHidden = panel.classList.toggle("maya-chat-hidden");
-      panel.setAttribute("aria-hidden", isHidden ? "true" : "false");
-      if (!isHidden) {
+    // Panel her zaman aynı DOM elemanı üzerinde kalır (yeniden
+    // oluşturulmaz) — sadece görünürlüğü değişir. Bu yüzden mesaj
+    // geçmişi kapat/aç arasında kendiliğinden korunur, ayrı bir "history"
+    // state'i tutmaya gerek yok.
+    function setPanelOpen(open) {
+      panel.classList.toggle("maya-chat-hidden", !open);
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) {
         input.focus();
       }
+    }
+
+    bubble.addEventListener("click", function () {
+      setPanelOpen(panel.classList.contains("maya-chat-hidden"));
+    });
+
+    // Bilerek SADECE bu buton kapatıyor — "dışarı tıklayınca kapan"
+    // davranışı YOK: kullanıcı sayfadaki başka bir öğeye (örn. nav
+    // linki) tıkladığında sohbet açık kalmaya devam etmeli.
+    closeButton.addEventListener("click", function () {
+      setPanelOpen(false);
     });
 
     async function handleSend(providedQuestion) {
